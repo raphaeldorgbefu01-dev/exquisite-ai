@@ -323,7 +323,7 @@ overflow:hidden;text-overflow:ellipsis;}
 .tabitem{height:calc(100dvh - 115px) !important;
 overflow-y:auto !important;
 overflow-x:hidden !important;}
-#chatbot{height:calc(100dvh - 245px) !important;
+#chatbot{height:calc(100dvh - 320px) !important;
 min-height:200px !important;}
 #chatbot .wrap{height:100% !important;}
 #input-row{flex-wrap:nowrap !important;
