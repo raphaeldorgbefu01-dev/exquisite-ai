@@ -231,12 +231,22 @@ def start_pay(email, plan):
     amt = 500
     if plan != "Logo GH5":
         amt = 1000
-    head = {
-        "Authorization": "Bearer " + pay_key,
-        "Content-Type": "application/json"}
-    data = {"email": email, "amount": amt,
-        "callback_url":
-        "https://exquisite-ai.onrender.com"}
+    head = {}
+    head["Authorization"] = "Bearer " + pay_key
+    head["Content-Type"] = "application/json"
+    data = {"email": email, "amount": amt}
+    data["callback_url"] = \
+        "https://exquisite-ai.onrender.com"
     try:
-        url = "https://api.paystack.co/"
-        url
+        u = "https://api.paystack.co/"
+        u = u + "transaction/initialize"
+        r = requests.post(u, json=data,
+            headers=head, timeout=30)
+        j = r.json()
+        link = j["data"]["authorization_url"]
+        ref = j["data"]["reference"]
+        return "Pay: " + link + \
+            " Ref: " + ref, ref
+    except:
+        return "Pay error", ""
+
