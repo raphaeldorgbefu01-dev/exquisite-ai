@@ -124,7 +124,9 @@ def chat_fn(msg, hist, u, p, cid):
         "content": reply})
     nid = save_chat(u, p, cid, hist)
     st = "Saved" if u and p else "Login to save"
-    return hist, "", nid, stdef real_image(prompt):
+    return hist, "", nid, st
+ 
+def real_image(prompt):
     if not prompt:
         return "Type", None
     url = "https://image.pollinations.ai/prompt/"
