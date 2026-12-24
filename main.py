@@ -226,12 +226,13 @@ def doc_fn(file, q):
                 text = f.read()[:8000]
         elif low.endswith(
             (".jpg", ".jpeg", ".png", ".webp")):
-                        if not openrouter_key:
+            if not openrouter_key:
                 return "Add OPENROUTER_API_KEY in Render"
             ans = vision_answer(path, q)
             if not ans:
-                return "Vision AI busy, tap Ask again in 10 seconds"
+                return "Vision AI busy, tap Ask again"
             return ans
+                        
         else:
             return "PDF, TXT, JPG or PNG only"
     except Exception as e:
