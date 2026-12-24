@@ -1,10 +1,11 @@
-import os, requests, gradio as gr
+import os, import base64, requests, gradio as gr
 from openai import OpenAI
 from gtts import gTTS
 import tempfile, urllib.parse
 import json, hashlib, time, uuid
 
 groq_key = os.getenv("GROQ_API_KEY") or "dummy_key"
+openrouter_key = os.getenv("OPENROUTER_API_KEY")
 pay_key = os.getenv("PAYSTACK_SECRET_KEY") or "dummy"
 admin_pw = os.getenv("ADMIN_PASSWORD") or "admin123"
 client = OpenAI(api_key=groq_key,
@@ -161,6 +162,49 @@ def ocr_image(path):
     except:
         return ""
 
+def vision_answer(path, q):
+    try:
+        from PIL import Image
+        import io
+        img = Image.open(path)
+        if img.mode in ("RGBA", "P"):
+            img = img.convert("RGB")
+        img.thumbnail((1200, 1200))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=70)
+        b64 = base64.b64encode(
+            buf.getvalue()).decode("utf-8")
+        if not q:
+            q = "Read this image and answer all questions in it step by step."
+        head = {"Authorization":
+         "Bearer " + str(openrouter_key),
+         "Content-Type": "application/json"}
+        models = [
+         "qwen/qwen2.5-vl-72b-instruct:free",
+         "meta-llama/llama-4-maverick:free",
+         "google/gemma-3-27b-it:free"]
+        for m in models:
+            try:
+                data = {"model": m,
+                 "messages": [{"role": "user",
+                  "content": [
+                   {"type": "text", "text": q},
+                   {"type": "image_url",
+                    "image_url": {"url":
+                     "data:image/jpeg;base64," + b64}}]}]}
+                r = requests.post(
+                 "https://openrouter.ai/api/v1/chat/completions",
+                 headers=head, json=data, timeout=90)
+                j = r.json()
+                ans = j["choices"][0]["message"]["content"]
+                if ans and len(ans) > 20:
+                    return ans
+            except:
+                continue
+        return ""
+    except:
+        return ""
+     
 def doc_fn(file, q):
     if file is None:
         return "Upload first"
@@ -180,16 +224,12 @@ def doc_fn(file, q):
                 text = f.read()[:8000]
         elif low.endswith(
             (".jpg", ".jpeg", ".png", ".webp")):
-            text = ocr_image(path)
-            if not text:
-                return "Could not read text. Bright light, hold still."
-            if not q:
-                q = "Answer all questions step by step."
-            if q.strip().lower() == "answer":
-                q = "Answer all questions step by step."
-            prompt = "Document: " + text[:6000]
-            prompt += " Q: " + q
-            return ask_ai(prompt, [])
+                        if not openrouter_key:
+                return "Add OPENROUTER_API_KEY in Render"
+            ans = vision_answer(path, q)
+            if not ans:
+                return "Vision AI busy, tap Ask again in 10 seconds"
+            return ans
         else:
             return "PDF, TXT, JPG or PNG only"
     except Exception as e:
