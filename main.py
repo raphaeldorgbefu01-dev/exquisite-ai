@@ -1,5 +1,7 @@
-import os, import base64, requests, gradio as gr
-from openai import OpenAI
+import os
+import base64
+import requests
+import gradio as gr
 from gtts import gTTS
 import tempfile, urllib.parse
 import json, hashlib, time, uuid
