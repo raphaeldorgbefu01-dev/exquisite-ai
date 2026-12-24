@@ -321,7 +321,10 @@ font-size:13px !important;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;}
 .tabitem{height:calc(100dvh - 115px) !important;
 overflow-y:auto !important;
-overflow-x:hidden !important;}
+overflow-x:hidden !important;
+padding-top:14px !important;
+box-sizing:border-box !important;}
+.tabitem label{margin-top:6px !important;}
 #chatbot{height:calc(100dvh - 320px) !important;
 min-height:200px !important;}
 #chatbot .wrap{height:100% !important;}
