@@ -183,12 +183,9 @@ def vision_answer(path, q):
          "Bearer " + str(openrouter_key),
          "Content-Type": "application/json"}
         models = [
-         "nvidia/nemotron-3.5-super-vl:free",
          "google/gemma-4-31b-it:free",
-         "google/gemma-4-26b-a4b-it:free"]
- "google/gemma-4-31b-it:free",
- "google/gemma-4-26b-a4b-it:free",
- "nvidia/nemotron-3.5-super-vl:free"]
+         "google/gemma-4-26b-a4b-it:free",
+         "nvidia/nemotron-3.5-super-vl:free"]
         for m in models:
             try:
                 data = {"model": m,
