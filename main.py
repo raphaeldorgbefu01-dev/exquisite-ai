@@ -200,7 +200,7 @@ def vision_answer(path, q):
                  headers=head, json=data, timeout=90)
                 j = r.json()
                 if "choices" not in j:
-                    return str(j)[:400]
+                    continue
                 ans = j["choices"][0]["message"]["content"]
                 if ans and len(ans) > 20:
                     return ans
