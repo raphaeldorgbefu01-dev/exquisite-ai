@@ -319,10 +319,11 @@ h1{font-size:24px !important;margin:0 !important;}
 .gradio-container .prose p{margin:0 !important;
 font-size:13px !important;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;}
-.tabitem{height:calc(100dvh - 115px) !important;
+.tabitem{height:calc(100dvh - 155px) !important;
 overflow-y:auto !important;
 overflow-x:hidden !important;
 padding-top:14px !important;
+padding-bottom:24px !important;
 box-sizing:border-box !important;}
 .tabitem label{margin-top:6px !important;}
 #chatbot{height:calc(100dvh - 320px) !important;
